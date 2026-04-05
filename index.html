@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trail & Summit - Outdoor Adventure Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <span class="logo-icon">&#9968;</span>
+      <h1>Trail & Summit</h1>
+    </div>
+    <p class="tagline">Plan your next outdoor adventure</p>
+  </header>
+
+  <main>
+    <!-- Adventure Form -->
+    <section id="adventure-form" class="card">
+      <h2>New Adventure</h2>
+      <form id="new-adventure">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="adventure-name">Adventure Name</label>
+            <input type="text" id="adventure-name" placeholder="e.g. Mt. Rainier Summit" required>
+          </div>
+          <div class="form-group">
+            <label for="adventure-type">Type</label>
+            <select id="adventure-type" required>
+              <option value="">Select type...</option>
+              <option value="hiking">Hiking</option>
+              <option value="camping">Camping</option>
+              <option value="climbing">Rock Climbing</option>
+              <option value="kayaking">Kayaking</option>
+              <option value="cycling">Cycling</option>
+              <option value="skiing">Skiing / Snowboarding</option>
+              <option value="backpacking">Backpacking</option>
+              <option value="fishing">Fishing</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="adventure-location">Location</label>
+            <input type="text" id="adventure-location" placeholder="e.g. Mt. Rainier National Park, WA" required>
+          </div>
+          <div class="form-group">
+            <label for="adventure-difficulty">Difficulty</label>
+            <select id="adventure-difficulty">
+              <option value="easy">Easy</option>
+              <option value="moderate" selected>Moderate</option>
+              <option value="hard">Hard</option>
+              <option value="expert">Expert</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="adventure-start">Start Date</label>
+            <input type="date" id="adventure-start" required>
+          </div>
+          <div class="form-group">
+            <label for="adventure-end">End Date</label>
+            <input type="date" id="adventure-end" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="adventure-notes">Notes</label>
+          <textarea id="adventure-notes" rows="3" placeholder="Trail conditions, gear reminders, group info..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Packing Checklist</label>
+          <div id="checklist-items"></div>
+          <div class="checklist-add">
+            <input type="text" id="checklist-input" placeholder="Add item...">
+            <button type="button" id="add-checklist-btn" class="btn-secondary">+ Add</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Save Adventure</button>
+      </form>
+    </section>
+
+    <!-- Adventures List -->
+    <section id="adventures-list" class="card">
+      <div class="list-header">
+        <h2>My Adventures</h2>
+        <div class="filters">
+          <select id="filter-type">
+            <option value="all">All Types</option>
+            <option value="hiking">Hiking</option>
+            <option value="camping">Camping</option>
+            <option value="climbing">Rock Climbing</option>
+            <option value="kayaking">Kayaking</option>
+            <option value="cycling">Cycling</option>
+            <option value="skiing">Skiing</option>
+            <option value="backpacking">Backpacking</option>
+            <option value="fishing">Fishing</option>
+            <option value="other">Other</option>
+          </select>
+          <select id="filter-time">
+            <option value="upcoming">Upcoming</option>
+            <option value="past">Past</option>
+            <option value="all">All</option>
+          </select>
+        </div>
+      </div>
+      <div id="adventures-container">
+        <p class="empty-state">No adventures yet. Plan your first one above!</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="modal hidden">
+    <div class="modal-content card">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Trail & Summit &mdash; Get outside.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
